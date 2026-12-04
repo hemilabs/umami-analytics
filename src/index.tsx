@@ -56,7 +56,7 @@ export const umamiAnalyticsContextFactory = function <
         return appendTrackerScript({
           autoTrack,
           domains: domainList,
-          onLoad: () => setLoaded(true),
+          onLoad: () => setLoaded(Boolean(window.umami)),
           src,
           websiteId,
         });
