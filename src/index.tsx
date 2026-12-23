@@ -14,6 +14,7 @@ import { appendTrackerScript, getTrackFunction } from "./utils";
 type UmamiAnalyticsContextType = {
   autoTrack?: boolean;
   domains?: string[];
+  excludeSearch?: boolean;
   loaded: boolean;
   processUrl?: (url: string) => string;
   src?: string;
@@ -42,7 +43,7 @@ export const umamiAnalyticsContextFactory = function <
     ...options
   }: Props) {
     const [loaded, setLoaded] = useState(false);
-    const { domains } = options;
+    const { domains, excludeSearch } = options;
     const domainList =
       Array.isArray(domains) && domains.length > 0
         ? domains.join(",")
@@ -56,12 +57,13 @@ export const umamiAnalyticsContextFactory = function <
         return appendTrackerScript({
           autoTrack,
           domains: domainList,
+          excludeSearch,
           onLoad: () => setLoaded(Boolean(window.umami)),
           src,
           websiteId,
         });
       },
-      [autoTrack, domainList, src, websiteId],
+      [autoTrack, domainList, excludeSearch, src, websiteId],
     );
 
     return (

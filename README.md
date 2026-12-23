@@ -140,7 +140,12 @@ Default: `undefined`
 
 A list of domains in which the tracker will run.
 
-The properties accepted are:
+#### excludeSearch?
+
+Type: `boolean`
+Default: `false`
+
+Whether to exclude the query string from the page URL and the referrer.
 
 #### processUrl?
 

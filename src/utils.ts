@@ -98,6 +98,7 @@ export const getTrackFunction = function <
 type ScriptOptions = {
   autoTrack: boolean;
   domains?: string;
+  excludeSearch?: boolean;
   onLoad: () => void;
   src: string;
   websiteId: string;
@@ -106,6 +107,7 @@ type ScriptOptions = {
 export const appendTrackerScript = function ({
   autoTrack,
   domains,
+  excludeSearch,
   onLoad,
   src,
   websiteId,
@@ -128,6 +130,9 @@ export const appendTrackerScript = function ({
   script.dataset.websiteId = websiteId;
   if (domains) {
     script.dataset.domains = domains;
+  }
+  if (excludeSearch) {
+    script.dataset.excludeSearch = "true";
   }
   script.src = src;
   // Marked on the element, and never removed on cleanup, so a later caller can
